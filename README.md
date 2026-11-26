@@ -30,13 +30,15 @@ Passe o mouse sobre um controle ou sobre o `DEFINE MSDIALOG` para ver posição,
 2. Pressione `Ctrl+Shift+V` (`Cmd+Shift+V` no macOS) ou clique no ícone da prévia na barra de título do editor.
 3. Pronto: a prévia acompanha o cursor e se atualiza enquanto você digita.
 
-Na barra da prévia ficam o seletor de diálogo (quando o fonte tem mais de um), o zoom, a grade, o tema, **Exportar**, **Propriedades**, **Ordem de foco** e **Condições**.
+Na barra da prévia ficam o seletor de diálogo (quando o fonte tem mais de um), o zoom, a grade, o tema, **Copiar**, **Exportar**, **Propriedades**, **Ordem de foco** e **Condições**.
 
 ## Recursos
 
 **Prévia**
 - Telas escritas com comandos (`DEFINE MSDIALOG`, `@ ... SAY`, `MSGET`, `BUTTON`...) ou com classes (`MsDialog`, `TSay`, `TGet`, `TButton`...), inclusive misturados.
 - `Align`, abas do `TFolder`, `FWLayer`, `TSplitter`, `TScrollBox` e a barra da `EnchoiceBar` com seus botões.
+- Fontes e cores do código (`TFont`, `DEFINE FONT`, `COLOR`/`COLORS`, `CLR_*`, `RGB()`, `SetFont`, `SetColor` e básico do `SetCss`), também na imagem exportada e na miniatura do hover.
+- Estado dos controles: desabilitados (`WHEN .F.`, `Disable()`, `lActive := .F.`, `SBUTTON ... DISABLE`), somente leitura (`lReadOnly`), ocultos (`Hide()`, `lVisible := .F.`), e `TGet` com `lPassword` (pontos) e `lHasButton` (lupa).
 - Coordenadas calculadas com variáveis, contas, `#define` (do fonte e dos `.ch` do workspace), laços `For`/`While` e funções do próprio fonte.
 - `If` e `Do Case`: quando a condição depende de um parâmetro, o botão **Condições** escolhe qual ramo mostrar.
 - Vários diálogos no mesmo fonte: a prévia mostra o diálogo onde está o cursor.
@@ -45,7 +47,7 @@ Na barra da prévia ficam o seletor de diálogo (quando o fonte tem mais de um),
 **Montar e editar a tela**
 - **Paleta**: arraste Texto, Campo, Botão, Caixa, Combo, Rádio, Lista, Memo, Grupo, Painel, Pastas ou Grade para a tela ou para dentro de um painel/aba.
 - **Mover e redimensionar** com o mouse, com encaixe na grade e guias que alinham com os controles vizinhos.
-- **Painel de propriedades**: linha, coluna, largura, altura, texto, itens e `Align`.
+- **Painel de propriedades**: linha, coluna, largura, altura, texto, itens, `Align`, cor do texto, cor de fundo e fonte (nome, tamanho, negrito, itálico e sublinhado).
 - **Alinhar e distribuir** vários controles de uma vez.
 - **Nova tela**: o comando *Nova tela (modelo)* cria uma tela pronta (simples com OK/Cancelar, cadastro com MsMGet, FWLayer em duas colunas ou pastas).
 - Cada alteração vira uma única ação de desfazer (`Ctrl+Z`) no editor.
@@ -60,15 +62,16 @@ Na barra da prévia ficam o seletor de diálogo (quando o fonte tem mais de um),
 | `Delete` | Exclui o controle (e os filhos, depois de confirmar) |
 | `Ctrl+D` | Duplica |
 | `Ctrl+C` / `Ctrl+V` | Copia e cola controles (no painel ou aba selecionado) |
+| `Ctrl+Z` / `Ctrl+Y` (`Ctrl+Shift+Z`) | Desfaz e refaz a última alteração no fonte |
 | `Ctrl` + roda do mouse | Zoom |
 
 **Avisos e correções**
-- Avisos na aba Problemas: controles sobrepostos, fora da tela, texto maior que o campo, quase alinhados, sem botão de saída e ordem de foco fora de ordem (lista abaixo).
+- Avisos na aba Problemas: controles sobrepostos, fora da tela, texto maior que o campo, quase alinhados, sem botão de saída, ordem de foco fora de ordem e classes não desenhadas (lista abaixo).
 - Correção automática pela lâmpada (`Ctrl+.`): alinhar ao vizinho, aumentar a largura, trazer para dentro da tela e inserir um botão Fechar ou uma `EnchoiceBar`.
 
 **Outros**
 - **Ordem de foco**: numera os controles na ordem do Tab.
-- **Exportar** a tela como PNG ou SVG.
+- **Copiar** a tela como imagem PNG (2x) para a área de transferência e **Exportar** uma ou todas as telas do fonte como PNG ou SVG.
 - **Controles da tela**: árvore no Explorer com diálogos, painéis, abas e controles.
 - **Barra de status** com o número de telas e de avisos do fonte.
 - **Tema claro ou escuro** da tela desenhada.
@@ -98,7 +101,7 @@ Na barra da prévia ficam o seletor de diálogo (quando o fonte tem mais de um),
 | `advplScreenPreview.statusBar.enabled` | `true` | Telas e avisos na barra de status |
 | `advplScreenPreview.includePaths` | `[]` | Pastas extras com arquivos `.ch` |
 | `advplScreenPreview.alignmentTolerance` | `2` | Diferença máxima para o aviso de "quase alinhado" |
-| `advplScreenPreview.rules.ASP001` … `ASP007` | `true` | Liga ou desliga cada aviso |
+| `advplScreenPreview.rules.ASP001` … `ASP008` | `true` | Liga ou desliga cada aviso |
 | `advplScreenPreview.debounce` | `300` | Espera (ms) antes de atualizar ao digitar |
 | `advplScreenPreview.dialogCoordinateFactor` | `2` | Telas com `PIXEL`: pixels por unidade de coordenada |
 | `advplScreenPreview.charWidth` / `charHeight` | `16` / `26` | Telas sem `PIXEL`: pixels por coluna e por linha |
@@ -116,6 +119,7 @@ Na barra da prévia ficam o seletor de diálogo (quando o fonte tem mais de um),
 | ASP005 | Posição estimada (coordenada que não dá para calcular) |
 | ASP006 | Diálogo sem botão de saída |
 | ASP007 | Ordem de foco (Tab) voltando para um controle que aparece antes na tela |
+| ASP008 | Classe não desenhada pela prévia (`DbTree`, `TTree`, `TGrid`, `TButtonBar`, `TSpinBox`...) criada sobre um diálogo ou controle (informação) |
 
 ## TOTVS Developer Studio
 

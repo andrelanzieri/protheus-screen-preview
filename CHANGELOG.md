@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.1.0
+
+- **Edição direta na prévia**: seleção por caixa (arrastar no fundo) e `Ctrl+A`, duplo clique para editar textos inline, 8 alças de redimensionamento, HUD com coordenadas/tamanho ao arrastar e cotas de distância nas guias inteligentes.
+- **Edição do diálogo e de campos GET**: propriedades e redimensionamento do próprio `MsDialog`/`TDialog` (título, dimensões e cores) e edição de `Picture`, `F3`, `ReadOnly` e `Password` no painel de propriedades.
+- **Avisos ASP na prévia**: badge com lista de avisos (`ASP001`–`ASP008`), destaque visual nos controles e botão **Corrigir** direto na prévia.
+- **Navegação e produtividade**: zoom **Ajustar à tela** (`Ctrl+0`), pan (`Espaço` + arrastar ou botão do meio), busca rápida (`Ctrl+F`), seletor de resolução simulada, paleta recolhível com clique-para-inserir, destaque do contêiner alvo e bloco **Rótulo + Campo** (`SAY` + `GET`).
+- **Menus e acabamento**: menu de contexto (botão direito) no canvas, ações rápidas na árvore *Controles da tela* (duplicar, excluir, exportar), toggle para controles ocultos (`Hide`), popover de atalhos (`?`) e botão para criar nova tela no estado vazio.
+
 ## 2.0.0
 
 - Aviso **ASP008** (informação): classe que a prévia não desenha (`DbTree`, `TTree`, `TGrid`, `TButtonBar`, `TSpinBox`...), criada sobre um diálogo ou controle da tela. Antes o controle sumia sem aviso. Pode ser desligado em `advplScreenPreview.rules.ASP008`.
